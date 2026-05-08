@@ -1,0 +1,36 @@
+{
+  "instructions": [
+
+    { "operation": "create", "target": "HostA", "value": "root", "type": "Host" },
+    { "operation": "create", "target": "HostB", "value": "root", "type": "Host" },
+    { "operation": "create", "target": "HostC", "value": "root", "type": "Host" },
+
+    { "operation": "addProcess", "target": "HostA", "value": "taskA_1" },
+    { "operation": "addProcess", "target": "HostA", "value": "taskA_2" },
+    { "operation": "addProcess", "target": "HostA", "value": "taskA_3" },
+
+    { "operation": "addProcess", "target": "HostB", "value": "taskB_1" },
+
+    { "operation": "create", "target": "GreedyAgent", "value": "HostA", "type": "Greedy" },
+
+    { "operation": "lock",    "target": "HostA" },
+
+    { "operation": "release", "target": "HostA" },
+
+    { "operation": "out", "target": "GreedyAgent", "value": "HostA" },
+    { "operation": "in",  "target": "GreedyAgent", "value": "HostB" },
+
+    { "operation": "addProcess", "target": "HostB", "value": "taskB_2" },
+    { "operation": "addProcess", "target": "HostB", "value": "taskB_3" },
+    { "operation": "addProcess", "target": "HostB", "value": "taskB_4" },
+
+    { "operation": "out", "target": "GreedyAgent", "value": "HostB" },
+    { "operation": "in",  "target": "GreedyAgent", "value": "HostC" },
+
+    { "operation": "addProcess", "target": "GreedyAgent", "value": "compute_local" },
+
+    { "operation": "out", "target": "GreedyAgent", "value": "HostC" },
+    { "operation": "in",  "target": "GreedyAgent", "value": "HostA" }
+
+  ]
+}

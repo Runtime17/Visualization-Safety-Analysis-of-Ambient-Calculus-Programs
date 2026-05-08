@@ -1,0 +1,115 @@
+{
+  "instructions": [
+
+    { "operation": "create", "target": "HostA", "value": "root", "type": "Host" },
+    { "operation": "create", "target": "HostB", "value": "root", "type": "Host" },
+    { "operation": "create", "target": "HostC", "value": "root", "type": "Host" },
+    { "operation": "create", "target": "HostD", "value": "root", "type": "Host" },
+
+    { "operation": "addProcess", "target": "HostA", "value": "scheduler_A" },
+    { "operation": "addProcess", "target": "HostB", "value": "scheduler_B" },
+    { "operation": "addProcess", "target": "HostC", "value": "scheduler_C" },
+
+    { "operation": "create", "target": "DataVault", "value": "HostA", "type": "Ambient" },
+    { "operation": "addProcess", "target": "DataVault", "value": "reader_P" },
+    { "operation": "addProcess", "target": "DataVault", "value": "writer_Q" },
+
+    { "operation": "create", "target": "Worker", "value": "HostA", "type": "Ambient" },
+    { "operation": "addProcess", "target": "Worker", "value": "compute_task" },
+
+    { "operation": "in",   "target": "Worker",    "value": "DataVault" },
+    { "operation": "out",  "target": "Worker",    "value": "DataVault" },
+
+    { "operation": "create", "target": "TempResult", "value": "HostA", "type": "Ambient" },
+    { "operation": "addProcess", "target": "TempResult", "value": "result_data" },
+    { "operation": "open", "target": "HostA",     "value": "TempResult" },
+
+    { "operation": "lock",    "target": "DataVault" },
+    { "operation": "release", "target": "DataVault" },
+
+    { "operation": "create", "target": "AutoAgent", "value": "HostA", "type": "Autonomous",
+      "itinerary": ["HostA", "HostB", "HostC", "HostA"] },
+    { "operation": "addProcess", "target": "AutoAgent", "value": "nav_process" },
+
+    { "operation": "out", "target": "AutoAgent", "value": "HostA" },
+    { "operation": "in",  "target": "AutoAgent", "value": "HostB" },
+
+    { "operation": "out", "target": "AutoAgent", "value": "HostB" },
+    { "operation": "in",  "target": "AutoAgent", "value": "HostC" },
+
+    { "operation": "out", "target": "AutoAgent", "value": "HostC" },
+    { "operation": "in",  "target": "AutoAgent", "value": "HostA" },
+
+    { "operation": "create", "target": "MsgAgent",  "value": "HostA", "type": "Ambient" },
+    { "operation": "addProcess", "target": "MsgAgent", "value": "msg_handler" },
+
+    { "operation": "create", "target": "capability", "value": "MsgAgent", "type": "Ambient" },
+    { "operation": "create", "target": "ValueStore",  "value": "MsgAgent", "type": "Ambient" },
+    { "operation": "addProcess", "target": "ValueStore", "value": "stored_value_v" },
+
+    { "operation": "create", "target": "Probe", "value": "HostA", "type": "Ambient" },
+    { "operation": "addProcess", "target": "Probe", "value": "probe_reader" },
+
+    { "operation": "in",   "target": "Probe",    "value": "MsgAgent" },
+    { "operation": "open", "target": "MsgAgent", "value": "ValueStore" },
+    { "operation": "out",  "target": "Probe",    "value": "MsgAgent" },
+
+    { "operation": "create", "target": "dest",    "value": "MsgAgent", "type": "Ambient" },
+    { "operation": "addProcess", "target": "dest", "value": "fwd_itinerary" },
+    { "operation": "open", "target": "MsgAgent", "value": "dest" },
+    { "operation": "out",  "target": "MsgAgent", "value": "HostA" },
+    { "operation": "in",   "target": "MsgAgent", "value": "HostB" },
+
+    { "operation": "create", "target": "CtrlAgent", "value": "HostB", "type": "Controlled" },
+    { "operation": "addProcess", "target": "CtrlAgent", "value": "task_remote" },
+
+    { "operation": "create", "target": "capsule",      "value": "HostB", "type": "Ambient" },
+    { "operation": "addProcess", "target": "capsule",  "value": "recall_signal" },
+
+    { "operation": "in",   "target": "capsule",   "value": "CtrlAgent" },
+    { "operation": "out",  "target": "capsule",   "value": "CtrlAgent" },
+    { "operation": "out",  "target": "CtrlAgent", "value": "HostB" },
+    { "operation": "in",   "target": "CtrlAgent", "value": "HostA" },
+    { "operation": "open", "target": "HostA",     "value": "capsule" },
+
+    { "operation": "create", "target": "GreedyAgent", "value": "HostC", "type": "Greedy" },
+    { "operation": "addProcess", "target": "GreedyAgent", "value": "load_monitor" },
+
+    { "operation": "create", "target": "low",  "value": "HostD", "type": "Ambient" },
+    { "operation": "create", "target": "high", "value": "HostC", "type": "Ambient" },
+
+    { "operation": "out", "target": "GreedyAgent", "value": "HostC" },
+    { "operation": "in",  "target": "GreedyAgent", "value": "HostD" },
+
+    { "operation": "create", "target": "signal",   "value": "HostA", "type": "Ambient" },
+    { "operation": "addProcess", "target": "signal", "value": "heartbeat_tick" },
+
+    { "operation": "create", "target": "PhoenixAgent", "value": "HostB", "type": "Monitored",
+      "originator": "root" },
+    { "operation": "addProcess", "target": "PhoenixAgent", "value": "monitored_task" },
+
+    { "operation": "create", "target": "monitor",  "value": "HostA", "type": "Ambient" },
+    { "operation": "addProcess", "target": "monitor", "value": "watchdog_proc" },
+
+    { "operation": "in",   "target": "signal",  "value": "monitor" },
+    { "operation": "open", "target": "monitor", "value": "signal" },
+
+    { "operation": "create", "target": "PhoenixClone", "value": "HostA", "type": "Ambient" },
+    { "operation": "addProcess", "target": "PhoenixClone", "value": "clone_task" },
+
+    { "operation": "create", "target": "MachineX",   "value": "root", "type": "Disconnected" },
+    { "operation": "addProcess", "target": "MachineX", "value": "machine_daemon" },
+
+    { "operation": "create", "target": "MobileAgent", "value": "MachineX", "type": "Ambient" },
+    { "operation": "addProcess", "target": "MobileAgent", "value": "local_task_A" },
+    { "operation": "addProcess", "target": "MobileAgent", "value": "local_task_B" },
+
+    { "operation": "disconnect", "target": "MachineX" },
+
+    { "operation": "reconnect",  "target": "MachineX" },
+
+    { "operation": "out", "target": "MobileAgent", "value": "MachineX" },
+    { "operation": "in",  "target": "MobileAgent", "value": "HostA" }
+
+  ]
+}

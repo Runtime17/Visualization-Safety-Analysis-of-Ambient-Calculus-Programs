@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ambient Calculus Simulator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script defer src="data.js"></script> 
+  <script defer src="agent_abstractions.js"></script> 
+  <script defer src="operations.js"></script> 
+  <script defer src="ui.js"></script> 
+  <script defer src="visualization.js"></script> 
+  <script defer src="enhanced-operations.js"></script> 
+  <script defer src="main.js"></script> 
+  <script defer src="naming_service.js"></script>
+  <script defer src="ai_assistant.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+  <div class="container-fluid w-full p-6 animate-fadeIn">
+    <h2 class="text-4xl font-bold text-gray-900 mb-6 flex items-center">
+      <svg width="32" height="32" viewBox="0 0 24 24" class="mr-3">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"
+              fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="12" cy="10" r="3" fill="none" stroke="#3b82f6" stroke-width="2" />
+      </svg>
+      <span>Ambient Calculus Simulator</span>
+      <div class="ml-4 text-base bg-blue-100 text-blue-800 px-2 py-1 rounded-md">Agent Abstractions</div>
+    </h2>
+    <div class="absolute top-6 right-6">
+      <button id="toggleDarkMode" class="bg-gray-100 text-gray-700 px-3 py-2 rounded-md shadow-md hover:bg-gray-200 transition">
+        Toggle Theme
+      </button>
+    </div>
+
+    <div id="infoBox" class="animate-slideIn" style="animation-delay: 0.05s;">
+      <div class="tabs">
+        <div class="tab active" data-tab="overview">Overview</div>
+        <div class="tab" data-tab="operations">Operations</div>
+        <div class="tab" data-tab="capabilities">Capabilities</div>
+        <div class="tab" data-tab="agents">Agents</div>
+      </div>
+
+      <div id="overview" class="tab-content active">
+        <p>This simulator showcases <span class="key-concept">Ambient Calculus</span>[cite: 1, 4], a framework for modeling concurrent and mobile systems.</p>
+        <p><span class="key-concept">Ambients</span> are bounded computational spaces [cite: 1, 10] with:</p>
+        <ul class="list-disc ml-5 mt-2">
+          <li>A unique name (displayed on nodes) [cite: 1, 20]</li>
+          <li>Control agents/processes (indicated by badges) [cite: 1, 21]</li>
+          <li>Nested ambients (shown as child nodes) [cite: 1, 20]</li>
+        </ul>
+      </div>
+
+      <div id="operations" class="tab-content">
+        <p>Key operations in Ambient Calculus[cite: 1, 21]:</p>
+        <ul class="list-disc ml-5 mt-2">
+          <li><span class="key-concept">in m</span>: Moves into sibling ambient m [cite: 1, 28]</li>
+          <li><span class="key-concept">out m</span>: Moves out of parent ambient m [cite: 1, 23]</li>
+          <li><span class="key-concept">open m</span>: Dissolves child ambient m [cite: 1, 31]</li>
+          <li><span class="key-concept">lock</span>: Locks an ambient, preventing movement ops</li>
+          <li><span class="key-concept">release</span>: Releases lock on an ambient</li>
+          <li><span class="key-concept">add process</span>: Adds a new process to an ambient</li>
+        </ul>
+        <p class="mt-2">Operations are <span class="key-concept">blocking</span>, waiting for conditions to be met.</p>
+      </div>
+
+      <div id="capabilities" class="tab-content">
+        <p><span class="key-concept">Capabilities</span> control access[cite: 125, 199]:</p>
+        <ul class="list-disc ml-5 mt-2">
+          <li><span class="key-concept">in m</span>: Requires m as a sibling, and both ambients unlocked [cite: 1, 29]</li>
+          <li><span class="key-concept">out m</span>: Requires current parent to be named m, and calling ambient unlocked [cite: 1, 23, 209]</li>
+          <li><span class="key-concept">open m</span>: Requires m as a direct child, and calling ambient unlocked [cite: 1, 31]</li>
+        </ul>
+        <p class="mt-2">Blocked operations (marked with a warning) wait for conditions.</p>
+      </div>
+
+      <div id="agents" class="tab-content">
+        <p>This simulator features six <span class="key-concept">Mobile Agent Abstractions</span>[cite: 125, 146]:</p>
+        <ul class="list-disc ml-5 mt-2">
+          <li><span class="key-concept">Autonomous Agent</span>: Itinerary-driven, outward interactions[cite: 125, 158].</li>
+          <li><span class="key-concept">Messenger Agent</span>: Host-controlled itinerary, inward interactions[cite: 125, 159].</li>
+          <li><span class="key-concept">Controlled Agent</span>: Originator-controlled recall[cite: 125, 160].</li>
+          <li><span class="key-concept">Greedy Agent</span>: Dynamic itinerary based on environment (e.g., host load)[cite: 125, 160].</li>
+          <li><span class="key-concept">Phoenix Agent</span>: Cloned if monitored original fails to signal[cite: 125, 164].</li>
+          <li><span class="key-concept">Disconnected Agent</span>: Machine can disconnect/reconnect, agents inside remain live[cite: 125, 165].</li>
+        </ul>
+        <p class="mt-2">Create these agents via right-click context menu or by uploading a JSON instruction set.</p>
+      </div>
+    </div>
+
+
+
+    <div class="flex flex-wrap gap-4 mb-6 animate-slideIn" style="animation-delay: 0.1s;">
+      <div class="file-input-wrapper">
+        <input type="file" id="fileInput" accept=".json" class="hidden" />
+        <label for="fileInput" class="file-input-label button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="18" x2="12" y2="12"></line>
+            <line x1="9" y1="15" x2="15" y2="15"></line>
+          </svg>
+          <span>Upload JSON Instructions</span>
+        </label>
+      </div>
+
+      <button onclick="nextStep()" class="button bg-blue-600 text-white px-5 py-3 rounded-lg hover:bg-blue-700 transition flex items-center space-x-2">
+        <span>Next Step</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+      </button>
+
+      <button onclick="resetSimulation()" class="button bg-red-600 text-white px-5 py-3 rounded-lg hover:bg-red-700 transition flex items-center space-x-2">
+        <span>Reset Simulation</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+
+      <button onclick="checkAndProcessBlockedOperations()" class="button bg-yellow-600 text-white px-5 py-3 rounded-lg hover:bg-yellow-700 transition flex items-center space-x-2">
+        <span>Check Blocked Operations</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01" /></svg>
+      </button>
+
+      <button onclick="exportNotation()" class="button bg-purple-600 text-white px-5 py-3 rounded-lg hover:bg-purple-700 transition flex items-center space-x-2">
+        <span>Export Notation</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg>
+      </button>
+
+      <button onclick="exportSampleJSON()" class="button bg-green-600 text-white px-5 py-3 rounded-lg hover:bg-green-700 transition flex items-center space-x-2">
+        <span>Download Sample JSON</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+      </button>
+
+      <button onclick="showDocumentation()" class="button bg-indigo-600 text-white px-5 py-3 rounded-lg hover:bg-indigo-700 transition flex items-center space-x-2">
+        <span>Documentation</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18s-3.332.477-4.5 1.253" /></svg>
+      </button>
+
+    </div>
+
+    <div id="visualizationContainer" class="animate-slideIn" style="animation-delay: 0.2s;">
+      <div class="main-container animate-slideIn" style="animation-delay: 0.2s;">
+        <div class="sidebar">
+          <div id="historyBox">
+            <h3 class="text-xl font-semibold text-gray-900 mb-4 flex items-center">
+              <svg width="20" height="20" viewBox="0 0 24 24" class="mr-2" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              Step History
+            </h3>
+            <div id="historyList" class="text-gray-700"></div>
+          </div>
+
+          <div id="threadsContainer" class="mt-6 animate-slideIn">
+            <h3 class="text-xl font-semibold text-gray-900 mb-4 flex items-center">
+              <svg width="20" height="20" viewBox="0 0 24 24" class="mr-2" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 12a11 11 0 0 1-22 0 11 11 0 0 1 22 0z"></path>
+                <path d="M12 5v7l4 3"></path>
+              </svg>
+              Process Threads
+              <span class="ml-2 text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full" id="activeThreadsCount">0 Active</span>
+            </h3>
+            <div id="threadsList" class="text-gray-700"></div>
+          </div>
+        </div>
+        <div class="graph-container">
+          <div id="graph"></div>
+
+          <div class="absolute bottom-4 right-4 bg-white bg-opacity-80 backdrop-filter backdrop-blur-sm p-2 rounded-lg shadow-lg flex space-x-2">
+            <button id="zoomIn" class="p-2 bg-blue-500 text-white rounded-full hover:bg-blue-600 transition">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="16"></line>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+              </svg>
+            </button>
+            <button id="zoomOut" class="p-2 bg-blue-500 text-white rounded-full hover:bg-blue-600 transition">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+              </svg>
+            </button>
+            <button id="resetZoom" class="p-2 bg-gray-500 text-white rounded-full hover:bg-gray-600 transition">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 12h18M3 6h18M3 18h18"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend flex items-center justify-center mt-6">
+        <div class="legend-item">
+          <div class="legend-color bg-blue-500 animate-pulse"></div>
+          <span class="legend-text">Regular Ambient</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color bg-yellow-500 animate-pulse"></div>
+          <span class="legend-text">Process Badge</span>
+        </div>
+        <div class="legend-item">
+          <div class="w-4 h-4 relative mr-2 flex items-center justify-center">
+            <svg viewBox="0 0 24 24" width="16" height="16">
+              <path d="M12 2 L12 10 M8 6 L16 6" stroke="black" stroke-width="2"/>
+            </svg>
+          </div>
+          <span class="legend-text">Locked Ambient</span>
+        </div>
+        <div class="legend-item">
+          <div class="w-4 h-4 relative mr-2 flex items-center justify-center">
+            <svg viewBox="0 0 24 24" width="16" height="16">
+              <path d="M12 2 L22 20 L2 20 Z" fill="red"/>
+            </svg>
+          </div>
+          <span class="legend-text">Blocked Operation</span>
+        </div>
+        </div>
+
+      </div>
+  </div>
+
+  <div id="nodeDetailModal">
+    <div class="node-detail-container animate-slideIn">
+      <div class="node-detail-header">
+        <h3 class="text-2xl font-semibold text-gray-900">Node Information</h3>
+        <button onclick="hideNodeDetailModal()" class="button bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition flex items-center space-x-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span>Back</span>
+        </button>
+      </div>
+      <div class="node-detail-content">
+        <div id="nodeDetailGraph" class="node-detail-graph"></div>
+        <div class="node-detail-info">
+          <div id="nodeDetailInfoBox" class="node-detail-info-box"></div>
+          <div class="mt-4">
+            <h4 class="font-medium text-lg text-indigo-600 mb-2">Implementation Code</h4>
+            <div id="nodeDetailCodeBox" class="node-detail-code"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="notification-container"></div>
+
+  </body>
+</html>

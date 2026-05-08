@@ -1,0 +1,34 @@
+{
+  "instructions": [
+    { "operation": "create", "target": "HostA", "value": "root", "type": "Host" },
+    { "operation": "create", "target": "HostB", "value": "root", "type": "Host" },
+
+    { "operation": "create", "target": "MsgAgent", "value": "HostA", "type": "Host" },
+
+    { "operation": "create", "target": "cap", "value": "MsgAgent", "type": "Ambient" },
+    { "operation": "create", "target": "RW",          "value": "MsgAgent", "type": "Ambient" },
+
+                                                            
+    { "operation": "create", "target": "Probe",      "value": "HostA",    "type": "Ambient" },
+
+   
+    { "operation": "in",    "target": "Probe",    "value": "MsgAgent" },
+
+       { "operation": "open",  "target": "MsgAgent", "value": "RW" },
+
+    { "operation": "out",   "target": "Probe",    "value": "MsgAgent" },
+
+
+    { "operation": "create", "target": "dest",    "value": "MsgAgent", "type": "Ambient" },
+
+ 
+    { "operation": "open",  "target": "MsgAgent", "value": "dest" },
+
+    { "operation": "out",   "target": "MsgAgent", "value": "HostA" },
+    { "operation": "in",    "target": "MsgAgent", "value": "HostB" }
+  ]
+}
+
+
+
+
